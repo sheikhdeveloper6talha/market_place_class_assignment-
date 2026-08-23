@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marketplace - Orders Dashboard</title>
+  <!-- Font Awesome Icons -->
+   <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/3081/3081559.png"></head>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="./dashboard.css">
+</head>
+<body>
+
+  <!-- Navbar Matching Image Style -->
+  <nav class="navbar">
+    <div class="brand">
+      <i class="fa-solid fa-rocket"></i> Marketplace
+    </div>
+    
+    <ul class="nav-links">
+      <li><a href="./productHomePages.html">Home</a></li>
+      <li><a href="#" class="active">Dashboard</a></li>
+    </ul>
+
+    <div class="user-profile">
+      <span id="UsersName" class="username">Muhammad Talha Shaikh</span>
+      <a href="./AddProduct.html"> <button class="btn-post">+ Post New Ad</button></a>
+      <button class="btn-logout" onclick="logoutBtn()">Logout</button>
+    </div>
+  </nav>
+
+  <!-- Main Dashboard Content -->
+  <div class="container">
+    <h2 class="page-title"><i class="fa-solid fa-box"></i> Your Orders</h2>
+
+    <div class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th>Item Image</th>
+            <th>Item Name</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="ordersTableBody">
+          <!-- Order Item 1 -->
+          <tr>
+            <td>
+              <div class="item-info">
+                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200" alt="Hand Phone" class="item-img">
+              </div>
+            </td>
+            <td>
+              <span class="item-name">Hand Phone</span>
+            </td>
+            <td>
+              <button class="btn-chat"><i class="fa-regular fa-comment-dots"></i> Chat</button>
+            </td>
+          </tr>
+
+          <!-- Order Item 2 -->
+          <tr>
+            <td>
+              <div class="item-info">
+                <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=200" alt="Motor Bike" class="item-img">
+              </div>
+            </td>
+            <td>
+              <span class="item-name">Motor Bike</span>
+            </td>
+            <td>
+              <button class="btn-chat"><i class="fa-regular fa-comment-dots"></i> Chat</button>
+            </td>
+          </tr>
+
+          <!-- Order Item 3 -->
+          <tr>
+            <td>
+              <div class="item-info">
+                <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=200" alt="Iphone" class="item-img">
+              </div>
+            </td>
+            <td>
+              <span class="item-name">Iphone</span>
+            </td>
+            <td>
+              <button class="btn-chat"><i class="fa-regular fa-comment-dots"></i> Chat</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</body>
+<script type="module" src="./dashboard.js"></script>
+</html>

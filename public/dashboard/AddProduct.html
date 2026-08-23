@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> Marketplace Portal - Ad Management</title>
+  <link rel="stylesheet" href="AddProduct.css">
+<link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/3081/3081559.png"></head>
+<body>
+
+  <!-- Top Glassmorphism Navbar -->
+  <header class="navbar">
+    <div class="logo">✨ Marketplace</div>
+    <nav  class="nav-links">
+      <a href="./productHomePages.html">Home</a>
+      <a href="./dashboard.html">Dashboard</a>
+      <p id="UsersName">Loading......</p>
+<button onclick="logoutBtn()"
+style="background: orangered;
+padding: 7px;
+border: none;
+color: #fff;
+border-radius: 10px;
+width: 20%;
+font-weight: 600;
+"
+>Logout</button>
+    </nav>
+  </header>
+
+  <!-- Hero Search Banner -->
+  <section class="hero-banner">
+    <div class="hero-content">
+      <h1>List Your Product for Sale</h1>
+      <p>Post your ad and reach thousands of verified buyers instantly</p>
+    </div>
+  </section>
+
+  <!-- Main Container -->
+  <div class="main-layout ad-page-layout">
+    
+    <!-- Left: VIP Add Product Form Card -->
+    <section class="form-card">
+      <div class="form-header">
+        <h2 id="formTitle">🚀 Post New Ad</h2>
+        <p>Fill details to publish your listing instantly</p>
+      </div>
+
+      <form onsubmit="Addproduct(event)" id="productForm">
+        <input type="hidden" id="productId">
+
+        <!-- Title -->
+        <div class="input-group">
+          <label for="productTitle">Listing Title</label>
+          <input type="text" id="productTitle" placeholder="e.g. Honda Civic 2023 / iPhone 15 Pro" required>
+        </div>
+
+        <!-- Category & Condition Row -->
+        <div class="input-row">
+          <div class="input-group">
+            <label for="productCategory">Category</label>
+            <select id="productCategory" required>
+              <option value="" disabled selected>Select Category</option>
+              <option value="Electronics">📱 Electronics & Mobile</option>
+              <option value="Vehicles">🚗 Cars & Motors</option>
+              <option value="Bikes">🏍️ Bikes & Scooters</option>
+              <option value="Property">🏠 House & Property</option>
+              <option value="Fashion">👗 Fashion & Lifestyle</option>
+              <option value="Other">📦 Other Items</option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label for="productCondition">Condition</label>
+            <select id="productCondition" required>
+              <option value="New">✨ Brand New</option>
+              <option value="Used">🔄 Used</option>
+              <option value="N/A">Not Applicable</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Price & Location Row -->
+        <div class="input-row">
+          <div class="input-group">
+            <label for="productPrice">Price ($ / PKR)</label>
+            <input type="number" id="productPrice" placeholder="e.g. 25000" required>
+          </div>
+
+          <div class="input-group">
+            <label for="productLocation">Location</label>
+            <input type="text" id="productLocation" placeholder="e.g. Karachi, Lahore" required>
+          </div>
+        </div>
+
+        <!-- Image File Upload -->
+        <div class="input-group">
+          <label for="productImage">Product Photo</label>
+          <input type="file" id="productImage" accept="image/*" required>
+        </div>
+
+        <!-- Description -->
+        <div class="input-group">
+          <label for="productDesc">Description</label>
+          <textarea id="productDesc" rows="4" placeholder="Mention key details, specs, or features..." required></textarea>
+        </div>
+
+        <!-- Submit Actions -->
+        <div class="form-actions">
+          <button type="submit" id="submitBtn" class="btn btn-primary">Post Ad Now</button>
+          <button type="button" id="cancelBtn" class="btn btn-cancel hidden">Cancel Edit</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Right: Product Grid (Preview or Existing Ads) -->
+    <section class="ad-list-container">
+      <div class="section-header">
+        <h2>🔥 Live Ad Preview</h2>
+        <p>This is how your ad will appear to buyers.</p>
+      </div>
+
+      <div id="adPreviewContainer" class="ad-preview-panel">
+          <!-- Placeholder until user types -->
+          <div class="placeholder-preview">
+              <i class="fas fa-magic"></i>
+              <p>Type in the form to see your ad preview here...</p>
+          </div>
+          
+          <!-- This will be shown dynamically via JS -->
+          <div class="product-card hidden" id="previewCard">
+            <img src="placeholder.png" alt="Product Image" class="card-img" id="previewImage">
+            <div class="card-body">
+              <div class="card-badges">
+                  <span class="badge category-badge" id="previewCategoryBadge">Electronics</span>
+                  <span class="badge condition-badge" id="previewConditionBadge">New</span>
+              </div>
+              <h3 class="card-title" id="previewTitle">Product Title Goes Here</h3>
+              <p class="card-desc" id="previewDesc">Brief description placeholder...</p>
+              <div class="card-footer">
+                <p class="card-price" id="previewPrice">$00.00</p>
+                <p class="card-location" id="previewLocation"><i class="fas fa-map-marker-alt"></i> Location</p>
+              </div>
+            </div>
+          </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- product card render -->
+<div class="mainProducts" id="mainProducts">
+</div>
+
+  <script type="module" src="./Addproduct.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OTP Verification</title>
+  <link rel="stylesheet" href="./OTP.css">
+  <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/3081/3081559.png">
+</head>
+
+<body>
+
+  <div class="container">
+    <div class="form-box">
+      <form onsubmit="verifyOTP(event)" id="otpForm" class="input-group">
+        <h2>Enter OTP</h2>
+        <p class="subtitle">We've sent a 4-digit code to your email</p>
+
+        <!-- OTP Inputs -->
+        <div class="otp-container">
+          <input type="text" inputmode="numeric" maxlength="1" oninput="moveNext(this, 'otp2')" id="otp1" required
+            autofocus>
+          <input type="text" inputmode="numeric" maxlength="1" oninput="moveNext(this, 'otp3')" id="otp2" required>
+          <input type="text" inputmode="numeric" maxlength="1" oninput="moveNext(this, 'otp4')" id="otp3" required>
+          <input type="text" inputmode="numeric" maxlength="1" oninput="moveNext(this, 'otp5')" id="otp4" required>
+          <input type="text" inputmode="numeric" maxlength="1" oninput="moveNext(this, 'otp6')" id="otp5" required>
+          <input type="text" inputmode="numeric" maxlength="1" id="otp6" required>
+        </div>
+
+        <button type="submit" class="submit-btn">Verify OTP</button>
+
+        <p class="toggle-text">
+          Didn't receive code?
+          <a href="#" onclick="resendOTP(event)">Resend Code</a>
+        </p>
+      </form>
+    </div>
+  </div>
+
+
+
+</body>
+<script type="module" src="./OPT.js"></script>
+
+</html>

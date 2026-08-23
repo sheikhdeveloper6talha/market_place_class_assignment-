@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marketplace - Chat UI</title>
+  <!-- Font Awesome Icons -->
+<link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/3081/3081559.png"></head>
+<link rel="stylesheet" href="./Chat.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+</head>
+<body>
+
+  <!-- Top Navbar -->
+  <nav class="navbar">
+    <div class="brand">
+      <i class="fa-solid fa-rocket"></i> Marketplace
+    </div>
+    
+    <ul class="nav-links">
+      <li><a href="./productHomePages.html">Home</a></li>
+      <li><a href="#" class="active">Chats Users</a></li>
+      <li><a href="./dashboard.html">Dashboard</a></li>
+    </ul>
+
+    <div class="user-profile">
+      <span id="UsersName">Muhammad Talha</span>
+      <button onclick="logoutBtn()" class="btn-logout">Logout</button>
+    </div>
+  </nav>
+
+  <!-- Main Responsive Chat Card -->
+  <div class="chat-container">
+
+    <!-- 1. Header (Online status under name & on image) -->
+    <div class="chat-header">
+      <div class="user-avatar-wrapper">
+        <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100" alt="Seller" class="user-avatar">
+        <!-- Online Indicator Badge on Avatar -->
+        <span class="online-badge"></span>
+      </div>
+      <div class="chat-user-details">
+        <h4 id="friendName" class="chat-user-name">Loading....</h4>
+        <!-- Text Online status below name -->
+        <span class="chat-user-status">
+          <i class="fa-solid fa-circle" style="font-size: 8px;"></i> Online
+        </span>
+      </div>
+    </div>
+
+    <!-- 2. Middle Message Container (Auto-Scrollable) -->
+    <div class="chat-messages" id="chatMessages">
+</div>
+    <!-- 3. Bottom Input Box Footer -->
+    <div class="chat-footer">
+      <input type="text" id="messageInput" class="chat-input" placeholder="Type a message..." />
+      <button class="btn-send" onclick="sendMessage()">
+        <span>Send</span> <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+
+  </div>
+
+  
+</body>
+<script type="module" src="./Chat.js"></script>
+</html>
