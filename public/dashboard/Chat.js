@@ -8,7 +8,7 @@ const Checking = async () => {
 
   // 2. .get('key_name') se value nikal lein
   if (!roomId) {
-    location.replace("./NotFound.html")
+    setTimeout(()=>{location.replace("./NotFound.html")},3000) 
   }
   let res = await IsverifyUsers();
   console.log(res);

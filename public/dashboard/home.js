@@ -124,7 +124,7 @@ document.getElementById('filterCondition').addEventListener('change', getFiltere
 // Logout Handler
 const logoutBtn = async () => {
   localStorage.removeItem("token");
-  window.location.replace("../../index.html");
+  window.location.replace("../index.html");
 }
 
 const Chat = async (userId) => {

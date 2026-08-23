@@ -8,7 +8,10 @@ const Checking = async () => {
  let nameIscheck = res?.data?.name.includes("Muhammad") ? res?.data?.name :  `Muhammad ${ res?.data?.name}`   
     document.getElementById("UsersName").innerHTML = nameIscheck
   if (!res?.status && !res) {
+setTimeout(()=>{
     location.replace('../index.html');
+
+},3000)
   }
 };
 Checking();

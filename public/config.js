@@ -1,1 +1,1 @@
-export const BASE_URL = "http://localhost:8000"
+export const BASE_URL = "https://market-place-server-pv7e.onrender.com"  || "http://localhost:8000/"
