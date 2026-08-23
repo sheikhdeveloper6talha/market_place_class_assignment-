@@ -1,7 +1,5 @@
 import createToken from "../token.js";
 
-
-
 export const Logout = async ()=>{
     try {
     let token = await createToken()

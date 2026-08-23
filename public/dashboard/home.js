@@ -10,7 +10,7 @@ const Checking = async () => {
   document.getElementById("UsersName").innerHTML = nameIscheck
   if (!res?.status) {
     setTimeout(() => {
-      location.replace('../../index.html');
+      location.replace('../index.html');
     }, 1000);
   }
 }

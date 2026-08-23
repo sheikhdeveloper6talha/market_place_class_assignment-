@@ -5,7 +5,7 @@ const CheckAndNevigate = async () => {
     console.log(isCheck);
 
     if (isCheck?.isverify) {
-        location.replace("../public/dashboard/productHomePages.html")
+        location.replace("./dashboard/productHomePages.html")
     }
 }
 CheckAndNevigate()
@@ -72,14 +72,14 @@ const login = async (e) => {
         }
         if (res.isverify && res.status) {
             setTimeout(() => {
-                location.replace('../public/dashboard/productHomePages.html')
+                location.replace('./dashboard/productHomePages.html')
             }, 2000)
             localStorage.setItem("token", res.token)
             console.log(res);
             return
         } if (!res.isverify && res.status) {
             setTimeout(() => {
-                location.replace('../public/OTP.html')
+                location.replace('./OTP.html')
             }, 2000)
             localStorage.setItem("token", res.token)
 

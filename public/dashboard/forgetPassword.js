@@ -8,7 +8,7 @@ const CheckAndNevigate = async () => {
 
     if (isCheck?.isverify) {
         
-window.location.replace(window.location.origin + "/public/dashboard/productHomePages.html")
+window.location.replace(window.location.origin + "/dashboard/productHomePages.html")
     }
 }
 CheckAndNevigate()
@@ -137,7 +137,7 @@ const sendOtpApi = async (email) => {
       if (res.status) {
         showMsg("passMsg", "Password update ho gaya! Login page par redirect ho rahe hain...", false);
         setTimeout(() => {
-          window.location.replace(window.location.origin + "/index.html");
+          window.location.replace(window.location.origin + "../index.html");
         }, 1500);
       } else {
         showMsg("passMsg", res.message, true);

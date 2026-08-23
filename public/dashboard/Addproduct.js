@@ -8,7 +8,7 @@ const Checking = async () => {
  let nameIscheck = res?.data?.name.includes("Muhammad") ? res?.data?.name :  `Muhammad ${ res?.data?.name}`   
     document.getElementById("UsersName").innerHTML = nameIscheck
   if (!res?.status && !res) {
-    location.replace('../../index.html');
+    location.replace('../index.html');
   }
 };
 Checking();
@@ -325,7 +325,7 @@ const deleteProduct = async (index) => {
 // Logout Handler
 const logoutBtn = async () => {
   localStorage.removeItem("token");
-  window.location.replace("../../index.html");
+  window.location.replace("../index.html");
 }
 
 window.logoutBtn = logoutBtn;
