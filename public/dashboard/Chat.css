@@ -285,4 +285,7 @@
       .message-wrapper {
         max-width: 80%;
       }
+      .chat-footer{
+        width: 100%;
+      }
     }
