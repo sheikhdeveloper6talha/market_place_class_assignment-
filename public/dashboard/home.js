@@ -141,7 +141,7 @@ try {
   let res = await api.json()
   console.log(res);
 // 1. URL Path Construct Karein (Absolute Path)
-const chatUrl = `${window.location.origin}/public/dashboard/Chat.html?roomId=${res.roomId}`;
+const chatUrl = `${window.location.origin}/dashboard/Chat.html?roomId=${res.roomId}`;
 
 // 2. '_blank' se New Tab mein Kholein
 window.open(chatUrl, '_blank');
