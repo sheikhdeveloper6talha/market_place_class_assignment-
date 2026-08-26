@@ -3,9 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Marketplace - Discover  Products</title>
+  <title>Marketplace - Discover Products</title>
   <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/3081/3081559.png">
   <link rel="stylesheet" href="home.css">
+  <!-- FontAwesome Icons for Hamburger Menu -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <!-- GSAP CDN for smooth 3D Animations -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
 </head>
@@ -15,19 +17,28 @@
   <header class="navbar">
     <div class="logo">
       <span class="logo-icon">🚀</span>
-      <span class="logo-text"> Marketplace</span>
+      <span class="logo-text">Marketplace</span>
     </div>
-    <nav class="nav-links">
-      <a href="#" class="active">Home</a>
-  
-      <a href="./dashboard.html">Dashboard</a>
-      
-    </nav>
-    <p id="UsersName">Loading.....</p>
-    <a href="./AddProduct.html" target="_blank" class="btn btn-add">
-      <span>+ Post New Ad</span>
-    </a>
-    <button onclick="logoutBtn()" class="btn btn-add" style="background: orangered;">Logout</button>
+
+    <!-- Mobile Menu Toggle Button -->
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+      <i class="fas fa-bars"></i>
+    </button>
+
+    <div class="nav-menu" id="navMenu">
+      <nav class="nav-links">
+        <a href="#" class="active">Home</a>
+        <a href="./dashboard.html">Dashboard</a>
+      </nav>
+
+      <div class="user-actions">
+        <p id="UsersName">Loading.....</p>
+        <button onclick="logoutBtn()" class="btn btn-logout">Logout</button>
+        <a href="./AddProduct.html" target="_blank" class="btn btn-add">
+          <span>+ Post New Ad</span>
+        </a>  
+      </div>
+    </div>
   </header>
 
   <!-- Hero Search Section -->
@@ -36,43 +47,44 @@
       <h1 class="hero-title">Explore Premium Listings</h1>
       <p class="hero-subtitle">Find high-value deals from verified sellers near you</p>
       
-<!-- Dual Filter Component -->
-<div class="filter-container">
-  <!-- Primary Filter: Category (Main Width) -->
-  <div class="filter-group filter-main">
-    <label class="filter-label">
-      <i class="fas fa-layer-group"></i> Category
-    </label>
-    <div class="select-wrapper">
-      <select id="filterCategory" class="filter-select">
-        <option value="All">📱 All Categories</option>
-        <option value="Electronics & Mobile">📱 Electronics & Mobile</option>
-        <option value="Cars & Motors">🚗 Cars & Motors</option>
-        <option value="Bikes & Scooters">🏍️ Bikes & Scooters</option>
-        <option value="House & Property">🏠 House & Property</option>
-        <option value="Fashion & Lifestyle">👗 Fashion & Lifestyle</option>
-        <option value="Other Items">📦 Other Items</option>
-      </select>
-      <i class="fas fa-chevron-down select-icon"></i>
-    </div>
-  </div>
+      <!-- Dual Filter Component -->
+      <div class="filter-container">
+        <!-- Primary Filter: Category (Main Width) -->
+        <div class="filter-group filter-main">
+          <label class="filter-label">
+            <i class="fas fa-layer-group"></i> Category
+          </label>
+          <div class="select-wrapper">
+            <select id="filterCategory" class="filter-select">
+              <option value="All">📱 All Categories</option>
+              <option value="Electronics & Mobile">📱 Electronics & Mobile</option>
+              <option value="Cars & Motors">🚗 Cars & Motors</option>
+              <option value="Bikes & Scooters">🏍️ Bikes & Scooters</option>
+              <option value="House & Property">🏠 House & Property</option>
+              <option value="Fashion & Lifestyle">👗 Fashion & Lifestyle</option>
+              <option value="Other Items">📦 Other Items</option>
+            </select>
+            <i class="fas fa-chevron-down select-icon"></i>
+          </div>
+        </div>
 
-  <!-- Secondary Filter: Condition (3/4 Ratio Width) -->
-  <div class="filter-group filter-secondary">
-    <label class="filter-label">
-      <i class="fas fa-shield-alt"></i> Condition
-    </label>
-    <div class="select-wrapper">
-      <select id="filterCondition" class="filter-select">
-        <option value="All">✨ All Conditions</option>
-        <option value="New">✨ Brand New</option>
-        <option value="Used">🔄 Used</option>
-        <option value="Not Applicable">🚫 Not Applicable</option>
-      </select>
-      <i class="fas fa-chevron-down select-icon"></i>
+        <!-- Secondary Filter: Condition (3/4 Ratio Width) -->
+        <div class="filter-group filter-secondary">
+          <label class="filter-label">
+            <i class="fas fa-shield-alt"></i> Condition
+          </label>
+          <div class="select-wrapper">
+            <select id="filterCondition" class="filter-select">
+              <option value="All">✨ All Conditions</option>
+              <option value="New">✨ Brand New</option>
+              <option value="Used">🔄 Used</option>
+              <option value="Not Applicable">🚫 Not Applicable</option>
+            </select>
+            <i class="fas fa-chevron-down select-icon"></i>
+          </div>
+        </div>
+      </div>
     </div>
-  </div>
-</div>
   </section>
 
   <!-- Product Cards Section -->
@@ -82,12 +94,26 @@
     </div>
 
     <div class="product-grid" id="productGrid">
-
-      
-      
-
+      <!-- Dynamic Products Grid -->
     </div>
   </main>
+
+  <!-- Mobile Nav Toggle JS -->
+  <script>
+    const navToggle = document.getElementById('navToggle');
+    const navMenu = document.getElementById('navMenu');
+
+    if (navToggle && navMenu) {
+      navToggle.addEventListener('click', () => {
+        navMenu.classList.toggle('nav-open');
+        const icon = navToggle.querySelector('i');
+        if (icon) {
+          icon.classList.toggle('fa-bars');
+          icon.classList.toggle('fa-times');
+        }
+      });
+    }
+  </script>
 
   <script type="module" src="./home.js"></script>
 </body>

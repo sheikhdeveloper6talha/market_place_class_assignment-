@@ -5,26 +5,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title> Marketplace Portal - Ad Management</title>
   <link rel="stylesheet" href="AddProduct.css">
-<link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/3081/3081559.png"></head>
+  <!-- FontAwesome for Hamburger Icon -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/3081/3081559.png">
+</head>
 <body>
 
   <!-- Top Glassmorphism Navbar -->
   <header class="navbar">
-    <div class="logo">✨ Marketplace</div>
-    <nav  class="nav-links">
-      <a href="./productHomePages.html">Home</a>
-      <a href="./dashboard.html">Dashboard</a>
-      <p id="UsersName">Loading......</p>
-<button onclick="logoutBtn()"
-style="background: orangered;
-padding: 7px;
-border: none;
-color: #fff;
-border-radius: 10px;
-width: 20%;
-font-weight: 600;
-"
->Logout</button>
+    <div class="nav-brand">
+      <div class="logo">✨ Marketplace</div>
+      <!-- Hamburger Toggle Button -->
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+
+    <nav class="nav-links" id="navLinks">
+      <div class="nav-left">
+        <a href="./productHomePages.html">Home</a>
+        <a href="./dashboard.html">Dashboard</a>
+      </div>
+      <div class="nav-right">
+        <p id="UsersName">Loading......</p>
+        <button onclick="logoutBtn()" class="logout-btn">Logout</button>
+      </div>
     </nav>
   </header>
 
@@ -127,7 +132,7 @@ font-weight: 600;
               <p>Type in the form to see your ad preview here...</p>
           </div>
           
-          <!-- This will be shown dynamically via JS -->
+          <!-- Dynamic Preview Card -->
           <div class="product-card hidden" id="previewCard">
             <img src="placeholder.png" alt="Product Image" class="card-img" id="previewImage">
             <div class="card-body">
@@ -148,10 +153,27 @@ font-weight: 600;
 
   </div>
 
-  <!-- product card render -->
-<div class="mainProducts" id="mainProducts">
-</div>
+  <!-- Product Card Render Container -->
+  <div class="mainProducts" id="mainProducts"></div>
 
   <script type="module" src="./Addproduct.js"></script>
+
+  <!-- Script for Navbar Toggle -->
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    const toggleIcon = menuToggle.querySelector('i');
+
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+      if (navLinks.classList.contains('active')) {
+        toggleIcon.classList.remove('fa-bars');
+        toggleIcon.classList.add('fa-times');
+      } else {
+        toggleIcon.classList.remove('fa-times');
+        toggleIcon.classList.add('fa-bars');
+      }
+    });
+  </script>
 </body>
 </html>

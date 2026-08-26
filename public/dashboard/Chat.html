@@ -4,11 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Marketplace - Chat UI</title>
+  <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/3081/3081559.png">
+  <link rel="stylesheet" href="./Chat.css">
   <!-- Font Awesome Icons -->
-<link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/3081/3081559.png"></head>
-<link rel="stylesheet" href="./Chat.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  
 </head>
 <body>
 
@@ -17,16 +16,23 @@
     <div class="brand">
       <i class="fa-solid fa-rocket"></i> Marketplace
     </div>
-    
-    <ul class="nav-links">
-      <li><a href="./productHomePages.html">Home</a></li>
-      <li><a href="#" class="active">Chats Users</a></li>
-      <li><a href="./dashboard.html">Dashboard</a></li>
-    </ul>
 
-    <div class="user-profile">
-      <span id="UsersName">Muhammad Talha</span>
-      <button onclick="logoutBtn()" class="btn-logout">Logout</button>
+    <!-- Mobile Menu Toggle Button -->
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle Navigation">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <div class="nav-menu" id="navMenu">
+      <ul class="nav-links">
+        <li><a href="./productHomePages.html">Home</a></li>
+        <li><a href="#" class="active">Chats Users</a></li>
+        <li><a href="./dashboard.html">Dashboard</a></li>
+      </ul>
+
+      <div class="user-profile">
+        <span id="UsersName">Muhammad Talha</span>
+        <button onclick="logoutBtn()" class="btn-logout">Logout</button>
+      </div>
     </div>
   </nav>
 
@@ -50,8 +56,8 @@
     </div>
 
     <!-- 2. Middle Message Container (Auto-Scrollable) -->
-    <div class="chat-messages" id="chatMessages">
-</div>
+    <div class="chat-messages" id="chatMessages"></div>
+
     <!-- 3. Bottom Input Box Footer -->
     <div class="chat-footer">
       <input type="text" id="messageInput" class="chat-input" placeholder="Type a message..." />
@@ -62,7 +68,22 @@
 
   </div>
 
-  
+  <!-- Mobile Navigation Toggle Script -->
+  <script>
+    const navToggle = document.getElementById('navToggle');
+    const navMenu = document.getElementById('navMenu');
+
+    if (navToggle && navMenu) {
+      navToggle.addEventListener('click', () => {
+        navMenu.classList.toggle('nav-open');
+        const icon = navToggle.querySelector('i');
+        if (icon) {
+          icon.classList.toggle('fa-bars');
+          icon.classList.toggle('fa-xmark');
+        }
+      });
+    }
+  </script>
+  <script type="module" src="./Chat.js"></script>
 </body>
-<script type="module" src="./Chat.js"></script>
 </html>

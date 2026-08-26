@@ -1,5 +1,3 @@
-
-
 import AutherizationChecking from "../CheckAutherization.js";
 import { BASE_URL } from "../config.js";
 const CheckAndNevigate = async () => {
@@ -107,13 +105,17 @@ const sendOtpApi = async (email) => {
     otpForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const otp = document.getElementById("otpInput").value.trim();
-      showMsg("otpMsg", "Verifying...", false);
-
+      
       const res = await verifyOtpApi(savedEmail, otp);
+      showMsg("otpMsg", res.message, false);
+
 
       if (res.status) {
-        otpCard.classList.add("hidden");
-        passwordCard.classList.remove("hidden");
+        setTimeout(()=>{
+
+          otpCard.classList.add("hidden");
+          passwordCard.classList.remove("hidden");
+        },2000)
       } else {
         showMsg("otpMsg", res.message, true);
       }
@@ -137,9 +139,20 @@ const sendOtpApi = async (email) => {
       if (res.status) {
         showMsg("passMsg", "Password update ho gaya! Login page par redirect ho rahe hain...", false);
         setTimeout(() => {
-          window.location.replace(window.location.origin + "../index.html");
+          window.location.replace(window.location.origin + "/public/index.html");
         }, 1500);
       } else {
         showMsg("passMsg", res.message, true);
       }
     });
+
+
+    const show = (elem)=>{
+    console.log(elem.innerText);
+  const  isCheck = elem.innerText === "show" ? 'text' : 'password'
+  const  text = elem.innerText === "show" ? 'Hide' : 'show'
+document.getElementById("newPassword").type = isCheck
+
+elem.innerText = text
+}
+window.show = show

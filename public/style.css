@@ -39,8 +39,15 @@ body {
 
 .input-field {
   margin-bottom: 18px;
+position: relative;
+overflow: hidden;
 }
-
+.input-field .show{
+  position: absolute;
+  right: 10px;
+  top: 15px;
+  cursor: pointer;
+}
 .input-field input {
   width: 100%;
   padding: 14px 16px;

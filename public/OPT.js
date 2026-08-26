@@ -63,12 +63,15 @@ if(!otp1.value ||
         })
         const res = await api.json()
 console.log(res);
+document.getElementById('error').innerHTML = res.message
+
 if(res.status){
 
   location.replace("./dashboard/productHomePages.html")
 }
 } catch (error) {
 console.log(error.message);
+document.getElementById('error').innerHTML = error.message
   
 } 
 }
@@ -88,6 +91,7 @@ console.log("i am running");
         })
         const res = await api.json()
 console.log(res);
+document.getElementById('error').innerHTML = res.message
       } catch (error) {
         
       }

@@ -18,6 +18,15 @@ Checking();
 
 let productGrid = document.getElementById("productGrid");
 
+productGrid.innerHTML = `
+<div class="body">
+<div class="loader-container">
+    <div class="ring"></div>
+    <div class="ring-inner"></div>
+    <div class="core-orb"></div>
+  </div>
+  </div>
+  `
 // Common Helper Function: UI Cards render karne ke liye
 function renderProducts(productsList) {
   productGrid.innerHTML = ""; // Container clear karein
@@ -69,11 +78,15 @@ export const GetProductsAll = async () => {
     let res = await api.json();
     console.log(res);
 
+    setTimeout(()=>{
+
     if (res?.status) {
       renderProducts(res?.data);
     } else {
       renderProducts([]);
     }
+    },3000)
+
   } catch (error) {
     console.log("Error in GetProductsAll:", error.message);
   }
@@ -141,7 +154,7 @@ try {
   let res = await api.json()
   console.log(res);
 // 1. URL Path Construct Karein (Absolute Path)
-const chatUrl = `${window.location.origin}/dashboard/Chat.html?roomId=${res.roomId}`;
+const chatUrl = `${window.location.origin}/public/dashboard/Chat.html?roomId=${res.roomId}`;
 
 // 2. '_blank' se New Tab mein Kholein
 window.open(chatUrl, '_blank');

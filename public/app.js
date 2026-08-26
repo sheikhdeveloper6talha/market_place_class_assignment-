@@ -173,8 +173,16 @@ const signUp = async (e) => {
 }
 
 
+const show = (elem)=>{
+    console.log(elem.innerText);
+  const  isCheck = elem.innerText === "show" ? 'text' : 'password'
+  const  text = elem.innerText === "show" ? 'Hide' : 'show'
+Lpassword.type = isCheck
+password.type = isCheck
+elem.innerText = text
+}
 
-
+window.show = show
 window.signUp = signUp
 window.login = login
 window.showSignupForm = showSignupForm
